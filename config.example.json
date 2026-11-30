@@ -1,0 +1,31 @@
+{
+  "data_path": "data/raw/klosa.csv",
+  "output_dir": "outputs",
+  "age_min": 65,
+  "target": {
+    "column": "REPLACE_WITH_CODEBOOK_DEPRESSION_SCORE_VARIABLE",
+    "positive_if": "greater_equal",
+    "cutoff": null,
+    "note": "Set the cutoff only after checking the official questionnaire, user guide, and scoring instructions. Do not treat a screening score as a clinical diagnosis."
+  },
+  "columns": {
+    "age": "REPLACE_WITH_AGE_VARIABLE",
+    "living_alone": "REPLACE_WITH_HOUSEHOLD_OR_LIVING_ALONE_VARIABLE",
+    "marital_status": "REPLACE_WITH_MARITAL_STATUS_VARIABLE",
+    "social_participation": "REPLACE_WITH_SOCIAL_ACTIVITY_VARIABLE",
+    "family_contact": "REPLACE_WITH_CHILDREN_OR_FAMILY_CONTACT_VARIABLE",
+    "self_rated_health": "REPLACE_WITH_SELF_RATED_HEALTH_VARIABLE",
+    "chronic_disease_count": "REPLACE_WITH_CHRONIC_DISEASE_COUNT_VARIABLE",
+    "income": "REPLACE_WITH_INCOME_VARIABLE"
+  },
+  "categorical_columns": [
+    "living_alone",
+    "marital_status",
+    "social_participation",
+    "family_contact",
+    "self_rated_health"
+  ],
+  "drop_codes": [-9, -8, -1,  ".d", ".r"],
+  "test_size": 0.2,
+  "random_state": 42
+}
