@@ -1,93 +1,16 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KLoSA 10차 | 노인 우울·사회적 고립 연구 대시보드</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#65718a;--line:#e6eaf1;--blue:#315bd6;--teal:#149b8a;--amber:#d58a21;--red:#c34e52}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}
-header{background:#14213d;color:white;padding:34px max(22px,calc((100vw - 1160px)/2)) 30px}
-header .eyebrow{color:#a9bce9;font-size:12px;letter-spacing:.12em;font-weight:700}h1{font-size:clamp(24px,4vw,36px);line-height:1.2;margin:10px 0}header p{max-width:850px;color:#d7def0;margin:10px 0 0}
-main{max-width:1160px;margin:24px auto;padding:0 18px 50px}.status{background:#fff6e8;border:1px solid #f1d8aa;color:#76501a;padding:14px 16px;border-radius:12px;margin-bottom:18px}.status strong{display:block;margin-bottom:3px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #1a2c4a08}.metric .label{color:var(--muted);font-size:13px}.metric .value{font-size:30px;font-weight:750;letter-spacing:-.04em;margin:5px 0}.metric .note{color:var(--muted);font-size:12px}
-.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}
-.bars{display:flex;align-items:end;gap:10px;height:210px;padding:10px 4px 0;border-bottom:1px solid var(--line)}.barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(44px,72%);background:linear-gradient(180deg,#6686ec,#315bd6);border-radius:7px 7px 2px 2px;min-height:2px}.barcol b{font-size:11px;color:var(--muted);font-weight:600}.barcol span{font-size:11px;color:var(--muted)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--blue)}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:650}td.num{text-align:right;font-variant-numeric:tabular-nums}.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#fff0df;color:#915d12;white-space:nowrap}.tag.ok{background:#e5f6f2;color:#137867}
-.note-list{margin:8px 0 0;padding-left:18px;color:#46536b}.note-list li{margin:7px 0}.foot{color:var(--muted);font-size:12px;margin-top:18px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric .value{font-size:24px}}
+:root{--bg:#f4f6fb;--paper:#fff;--ink:#17233b;--muted:#65718a;--line:#e4e9f2;--blue:#4169df}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}header{background:linear-gradient(120deg,#142342,#243e70);color:white;padding:38px max(20px,calc((100vw - 1160px)/2)) 34px}.eyebrow{font-size:11px;letter-spacing:.14em;color:#b9c9ef;font-weight:750}h1{font-size:clamp(25px,4vw,37px);line-height:1.22;margin:10px 0}header p{max-width:850px;color:#dce5f7;margin:10px 0 0}main{max-width:1160px;margin:25px auto;padding:0 18px 52px}.status{background:#fff4df;border:1px solid #f0d6a7;color:#704a13;padding:15px 18px;border-radius:13px;margin-bottom:17px}.status strong{display:block;margin-bottom:3px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:0 3px 12px #1a2d4a08;margin-bottom:15px}.metric .label{font-size:13px;color:var(--muted)}.metric .value{font-size:30px;font-weight:780;margin:4px 0}.metric .note,.sub,.foot{font-size:12px;color:var(--muted)}.two{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.card h2{font-size:17px;margin:0 0 3px}.sub{margin:0 0 15px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);background:#fafbfe}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.total{font-weight:750;background:#f7f9fd}.bars{display:flex;align-items:end;gap:9px;height:190px;padding:8px 3px 0;border-bottom:1px solid var(--line)}.barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}.bar{width:min(42px,75%);background:linear-gradient(180deg,#7993ef,#4169df);border-radius:6px 6px 2px 2px}.barcol b,.barcol span{font-size:10px;color:var(--muted);font-weight:600}.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#fff0dc;color:#89560e;white-space:nowrap}.tag.ok{background:#e4f5f1;color:#137665}.tag.stop{background:#fae9e9;color:#9e3f43}.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.finding{background:#f8faff;border:1px solid #e7edf8;border-radius:11px;padding:13px}.finding b{display:block;margin-bottom:4px}.finding p{margin:0;color:#58657c;font-size:13px}ul{padding-left:19px;margin:8px 0 0;color:#4d5a71}li{margin:6px 0}.foot{margin:14px 2px}.links a{color:#3158bf;text-decoration:none}@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.findings{grid-template-columns:1fr}}@media(max-width:420px){.metric .value{font-size:24px}}
 </style></head><body>
-<header><div class="eyebrow">RESEARCH DATA DASHBOARD · KLoSA WAVE 10</div><h1>AI 기반 노인 우울증 및<br>사회적 고립 예방</h1><p>고령화연구패널조사 제10차 CSV 원자료의 구조와 변수 품질을 점검한 현황 대시보드입니다. 분석 가능한 데이터와 아직 검증이 필요한 항목을 구분해 표시합니다.</p></header>
-<main>
-<div class="status"><strong>분석 상태: 원자료 점검 완료 · 우울척도 산출 및 AI 모델링 보류</strong>CES-D10 후보 변수 일부가 문항 응답코드(1~4)가 아닌 한글 라벨 또는 다른 문항의 응답으로 확인되어, 우울 점수·우울 위험군·모델 성능을 계산하지 않았습니다.</div>
-<section class="grid">
-<div class="card metric"><div class="label">원자료 응답 행</div><div class="value">5,562</div><div class="note">CSV 전체 레코드</div></div>
-<div class="card metric"><div class="label">전체 변수 수</div><div class="value">2,899</div><div class="note">CSV 열 수</div></div>
-<div class="card metric"><div class="label">65세 이상 행</div><div class="value">4,504</div><div class="note">전체의 81.0% · 연령 기준 1차 집계</div></div>
-<div class="card metric"><div class="label">전체 평균 연령</div><div class="value">73.5세</div><div class="note">범위 61~104세 · 전체 응답자</div></div>
-</section>
-<section class="two">
-<div class="card"><h2>연령대별 응답자 분포</h2><p class="sub">연령 변수 w10A002_age · 전체 5,562명</p><div class="bars" role="img" aria-label="연령대별 응답자 수 막대그래프">
-<div class="barcol"><b>1,058</b><div class="bar" style="height:50.3%"></div><span>61–64</span></div>
-<div class="barcol"><b>1,149</b><div class="bar" style="height:54.7%"></div><span>65–69</span></div>
-<div class="barcol"><b>963</b><div class="bar" style="height:45.8%"></div><span>70–74</span></div>
-<div class="barcol"><b>894</b><div class="bar" style="height:42.6%"></div><span>75–79</span></div>
-<div class="barcol"><b>757</b><div class="bar" style="height:36.0%"></div><span>80–84</span></div>
-<div class="barcol"><b>520</b><div class="bar" style="height:24.8%"></div><span>85–89</span></div>
-<div class="barcol"><b>221</b><div class="bar" style="height:10.5%"></div><span>90+</span></div>
-</div><div class="legend"><span><i class="dot"></i>응답자 수 (막대 길이는 최대 구간 1,149명 기준)</span></div></div>
-<div class="card"><h2>성별 후보 변수 값 분포</h2><p class="sub">w10gender1 · 코드 의미는 코드북 확인 전까지 미해석</p>
-<table><thead><tr><th>원자료 코드</th><th class="num">응답 수</th><th class="num">비율</th></tr></thead><tbody>
-<tr><td>코드 1</td><td class="num">2,287</td><td class="num">41.1%</td></tr><tr><td>코드 5</td><td class="num">3,275</td><td class="num">58.9%</td></tr><tr><th>합계</th><th class="num">5,562</th><th class="num">100.0%</th></tr>
-</tbody></table><p class="foot">코드 1·5의 성별 범주는 공식 코드북 대조 전까지 지정하지 않았습니다.</p></div>
-</section>
-<section class="two">
-<div class="card"><h2>CES-D10 후보 변수 검증 현황</h2><p class="sub">w10C142~w10C151 · 각 열 5,562행</p>
-<table><thead><tr><th>변수</th><th class="num">1~4 코드 확인</th><th>판정</th></tr></thead><tbody>
-<tr><td>w10C142</td><td class="num">751</td><td><span class="tag">라벨 혼재</span></td></tr>
-<tr><td>w10C143</td><td class="num">1,409</td><td><span class="tag">라벨 혼재</span></td></tr>
-<tr><td>w10C144</td><td class="num">5,562</td><td><span class="tag ok">코드형</span></td></tr>
-<tr><td>w10C145</td><td class="num">5,562</td><td><span class="tag ok">코드형</span></td></tr>
-<tr><td>w10C146</td><td class="num">4,013</td><td><span class="tag">라벨 혼재</span></td></tr>
-<tr><td>w10C147</td><td class="num">0</td><td><span class="tag">다른 문항 의심</span></td></tr>
-<tr><td>w10C148</td><td class="num">5,562</td><td><span class="tag ok">코드형</span></td></tr>
-<tr><td>w10C149</td><td class="num">5,562</td><td><span class="tag ok">코드형</span></td></tr>
-<tr><td>w10C150</td><td class="num">5,562</td><td><span class="tag ok">코드형</span></td></tr>
-<tr><td>w10C151</td><td class="num">1,524</td><td><span class="tag">라벨 혼재</span></td></tr>
-</tbody></table>
-</div>
-<div class="card"><h2>분석 진행 현황</h2><p class="sub">검증 가능한 범위 기준</p>
-<table><tbody>
-<tr><td>원자료 구조 및 행·열 확인</td><td class="num"><span class="tag ok">완료</span></td></tr>
-<tr><td>연령 분포 및 65세 이상 규모</td><td class="num"><span class="tag ok">완료</span></td></tr>
-<tr><td>성별 후보 코드 빈도</td><td class="num"><span class="tag ok">완료</span></td></tr>
-<tr><td>CES-D10 문항 매핑</td><td class="num"><span class="tag">검증 필요</span></td></tr>
-<tr><td>사회활동·가족 접촉 변수 매핑</td><td class="num"><span class="tag">검증 필요</span></td></tr>
-<tr><td>우울 점수·집단 비교·회귀</td><td class="num"><span class="tag">미실시</span></td></tr>
-<tr><td>AI 분류모델 및 성능평가</td><td class="num"><span class="tag">미실시</span></td></tr>
-</tbody></table></div>
-</section>
-<section class="card"><h2>데이터 해석 및 간호학적 활용</h2><ul class="note-list">
-<li>현재 확정할 수 있는 결과는 데이터 규모와 연령 분포, 일부 변수의 원자료 값 분포입니다.</li>
-<li>CES-D10 문항 매핑을 검증하기 전에는 우울 평균, 우울 고위험군 비율, 관련 요인 및 AI 예측 정확도를 제시할 수 없습니다.</li>
-<li>분석 완료 후에는 우울 증상과 사회활동·가족 접촉 간 관련성을 확인하고, 지역사회 방문간호의 조기 사정 및 복지·정신건강 자원 연계에 활용할 수 있습니다.</li>
-<li>AI 결과는 간호사의 면담과 표준화된 평가를 보조해야 하며, 우울증 진단이나 서비스 제공 여부를 자동 결정하는 용도로 사용하지 않습니다.</li>
-</ul></section>
-<p class="foot">자료: 사용자가 제공한 KLoSA 제10차 변환 CSV(w10_20260413.csv). 수치는 비가중 원자료 빈도이며 복합표본설계·조사 가중치를 적용한 모집단 추정치가 아닙니다. 변수 코드 의미는 공식 코드북 검증 전까지 해석하지 않았습니다. 개인식별정보와 원자료 행 단위 기록은 이 대시보드에 포함하지 않았습니다.</p>
-<section class="card" style="margin-top:16px"><h2>사회활동·가족 접촉 변수 점검</h2><p class="sub">관련 후보 열은 확인했으나 코드북 매핑과 응답값의 의미가 확정되지 않아 참여율·접촉빈도로 환산하지 않았습니다.</p>
-<table><thead><tr><th>영역</th><th>후보 변수</th><th class="num">열 수</th><th>현재 판정</th></tr></thead><tbody>
-<tr><td>사회활동 참여</td><td>w10A033m01–m08</td><td class="num">8</td><td><span class="tag">코드·라벨 혼재</span></td></tr>
-<tr><td>비동거 자녀 대면</td><td>w10Ba019_01–_08</td><td class="num">8</td><td><span class="tag">문항 의미 확인 필요</span></td></tr>
-<tr><td>비동거 자녀 연락</td><td>w10Ba020_01–_08</td><td class="num">8</td><td><span class="tag">문항 의미 확인 필요</span></td></tr>
-</tbody></table>
-<p class="foot">후보 열의 존재만으로 사회적 고립 점수나 자녀 접촉 빈도를 확정할 수 없습니다. 일부 열에 한글 라벨·다른 범주의 값이 섞여 있어 코드북과 원본 SAV 메타데이터 대조가 필요합니다.</p></section>
-<section class="card" style="margin-top:16px"><h2>수치 해석 시 유의사항</h2><ul class="note-list">
-<li>5,562명은 CSV 행 수이며, 4,504명은 연령 후보 변수에서 65세 이상으로 분류된 행 수입니다. 분석 적격 표본 수와 동일하지 않습니다.</li>
-<li>연령·성별 후보 분포는 비가중 빈도입니다. 성별 코드 1과 5는 공식 코드북 확인 전까지 남성·여성으로 해석하지 않습니다.</li>
-<li>CES-D10 문항은 유저가이드상 10문항 원응답을 점수화해야 합니다. 현재 CSV는 일부 후보 열의 코드값이 일관되지 않아 점수 계산을 중단했습니다.</li>
-<li>따라서 우울 평균, 위험군 비율, p값, 회귀계수, ROC-AUC, 정확도 등 분석 결과 숫자는 아직 존재하지 않습니다. 임의 수치를 넣지 않았습니다.</li>
-</ul></section>
-<section class="card" style="margin-top:16px"><h2>프로젝트 문서</h2><ul class="note-list">
-<li><a href="docs/FINAL_REPORT.md">최종 연구보고서 및 현재 분석 상태</a></li>
-<li><a href="docs/VARIABLE_DICTIONARY_TEMPLATE.md">변수 사전 및 변수 검증표</a></li>
-<li><a href="docs/METHODS_AND_LIMITATIONS.md">분석 방법과 연구 한계</a></li>
-<li><a href="docs/DATA_SOURCES.md">데이터 출처 및 자료 안내</a></li>
-</ul></section>
-</main></body></html>
+<header><div class="eyebrow">RESEARCH DATA DASHBOARD · KLoSA WAVE 10</div><h1>AI 기반 노인 우울증 및<br>사회적 고립 예방</h1><p>KLoSA 제10차 원자료 변환본의 기초 분포와 변수 품질을 점검한 결과입니다. 확인된 기술통계와 분석 보류 항목을 구분해 제시합니다.</p></header>
+<main><div class="status"><strong>분석 상태: 기초 데이터 점검 완료 · 핵심 변수 검증 및 추론분석 보류</strong>CES-D10 후보 열에 응답코드 1~4와 일치하지 않는 값·라벨이 확인되었습니다. 우울 점수, 위험군 비율, 통계적 유의성 및 AI 성능은 산출하지 않았습니다.</div>
+<section class="grid"><div class="card metric"><div class="label">원자료 행 수</div><div class="value">5,562</div><div class="note">CSV 전체 레코드</div></div><div class="card metric"><div class="label">변수 수</div><div class="value">2,899</div><div class="note">CSV 전체 열</div></div><div class="card metric"><div class="label">65세 이상 행</div><div class="value">4,504</div><div class="note">전체의 81.0% · 연령 후보 변수 기준</div></div><div class="card metric"><div class="label">평균 연령</div><div class="value">73.5세</div><div class="note">범위 61~104세 · 전체 응답자</div></div></section>
+<section class="two"><div class="card"><h2>연령대별 응답자 분포</h2><p class="sub">연령 후보 변수 w10A002_age · 전체 5,562행</p><div class="bars" role="img" aria-label="연령대별 응답자 수 막대그래프"><div class="barcol"><b>1,058</b><div class="bar" style="height:92.1%"></div><span>61–64세</span></div><div class="barcol"><b>1,149</b><div class="bar" style="height:100%"></div><span>65–69세</span></div><div class="barcol"><b>963</b><div class="bar" style="height:83.8%"></div><span>70–74세</span></div><div class="barcol"><b>894</b><div class="bar" style="height:77.8%"></div><span>75–79세</span></div><div class="barcol"><b>757</b><div class="bar" style="height:65.9%"></div><span>80–84세</span></div><div class="barcol"><b>520</b><div class="bar" style="height:45.3%"></div><span>85–89세</span></div><div class="barcol"><b>221</b><div class="bar" style="height:19.2%"></div><span>90세+</span></div></div><p class="foot">막대 길이는 최대 구간(65~69세, 1,149행) 대비 비율입니다.</p><table><thead><tr><th>연령대</th><th class="num">행 수</th><th class="num">비율</th></tr></thead><tbody><tr><td>61~64세</td><td class="num">1,058</td><td class="num">19.0%</td></tr><tr><td>65~69세</td><td class="num">1,149</td><td class="num">20.7%</td></tr><tr><td>70~74세</td><td class="num">963</td><td class="num">17.3%</td></tr><tr><td>75~79세</td><td class="num">894</td><td class="num">16.1%</td></tr><tr><td>80~84세</td><td class="num">757</td><td class="num">13.6%</td></tr><tr><td>85~89세</td><td class="num">520</td><td class="num">9.3%</td></tr><tr><td>90세 이상</td><td class="num">221</td><td class="num">4.0%</td></tr><tr class="total"><td>합계</td><td class="num">5,562</td><td class="num">100.0%</td></tr></tbody></table></div>
+<div class="card"><h2>성별 후보 변수 코드 분포</h2><p class="sub">w10gender1 · 공식 코드북 대조 전 범주 미해석</p><table><thead><tr><th>원자료 코드</th><th class="num">빈도</th><th class="num">비율</th></tr></thead><tbody><tr><td>코드 1</td><td class="num">2,287</td><td class="num">41.1%</td></tr><tr><td>코드 5</td><td class="num">3,275</td><td class="num">58.9%</td></tr><tr class="total"><td>합계</td><td class="num">5,562</td><td class="num">100.0%</td></tr></tbody></table><h2 style="margin-top:24px">기초 데이터 해석</h2><ul><li>연령 후보 변수 기준 65세 이상 행은 4,504개로 전체의 81.0%입니다.</li><li>가장 큰 연령 구간은 65~69세로 1,149행(20.7%)입니다.</li><li>성별 후보 변수 코드 1과 5의 의미는 공식 코드북 확인 전까지 해석하지 않습니다.</li></ul></div></section>
+<section class="card"><h2>CES-D10 후보 문항의 코드 검증</h2><p class="sub">후보 열별 1~4 응답코드로 확인된 행 수 · 각 변수 5,562행 기준</p><table><thead><tr><th>후보 변수</th><th class="num">1~4 코드 행</th><th class="num">확인 비율</th><th>검증 상태</th></tr></thead><tbody><tr><td>w10C142</td><td class="num">751</td><td class="num">13.5%</td><td><span class="tag">라벨 혼재</span></td></tr><tr><td>w10C143</td><td class="num">1,409</td><td class="num">25.3%</td><td><span class="tag">라벨 혼재</span></td></tr><tr><td>w10C144</td><td class="num">5,562</td><td class="num">100.0%</td><td><span class="tag ok">코드형</span></td></tr><tr><td>w10C145</td><td class="num">5,562</td><td class="num">100.0%</td><td><span class="tag ok">코드형</span></td></tr><tr><td>w10C146</td><td class="num">4,013</td><td class="num">72.1%</td><td><span class="tag">라벨 혼재</span></td></tr><tr><td>w10C147</td><td class="num">0</td><td class="num">0.0%</td><td><span class="tag stop">다른 문항 의심</span></td></tr><tr><td>w10C148</td><td class="num">5,562</td><td class="num">100.0%</td><td><span class="tag ok">코드형</span></td></tr><tr><td>w10C149</td><td class="num">5,562</td><td class="num">100.0%</td><td><span class="tag ok">코드형</span></td></tr><tr><td>w10C150</td><td class="num">5,562</td><td class="num">100.0%</td><td><span class="tag ok">코드형</span></td></tr><tr><td>w10C151</td><td class="num">1,524</td><td class="num">27.4%</td><td><span class="tag">라벨 혼재</span></td></tr></tbody></table><p class="foot">1~4 코드 행 수는 응답값 형식 점검 결과일 뿐, CES-D10의 유효 응답자 수나 척도 점수를 의미하지 않습니다.</p></section>
+<section class="two"><div class="card"><h2>분석 진행 현황</h2><p class="sub">현재 저장소에 기록된 실제 수행 범위</p><table><tbody><tr><td>원자료 행·열 구조 확인</td><td class="num"><span class="tag ok">완료</span></td></tr><tr><td>연령 분포·65세 이상 행 확인</td><td class="num"><span class="tag ok">완료</span></td></tr><tr><td>성별 후보 코드 빈도 확인</td><td class="num"><span class="tag ok">완료</span></td></tr><tr><td>CES-D10 변수 매핑</td><td class="num"><span class="tag">검증 필요</span></td></tr><tr><td>사회활동·가족 접촉 변수 매핑</td><td class="num"><span class="tag">검증 필요</span></td></tr><tr><td>우울 점수·집단 비교·회귀분석</td><td class="num"><span class="tag stop">미실시</span></td></tr><tr><td>AI 모델·성능평가</td><td class="num"><span class="tag stop">미실시</span></td></tr></tbody></table></div>
+<div class="card"><h2>사회활동·가족 접촉 변수</h2><p class="sub">후보 열 존재 확인 단계이며 점수·빈도 산출 전</p><table><thead><tr><th>영역</th><th>후보 변수</th><th class="num">열 수</th></tr></thead><tbody><tr><td>사회활동 참여</td><td>w10A033m01–m08</td><td class="num">8</td></tr><tr><td>비동거 자녀 대면</td><td>w10Ba019_01–_08</td><td class="num">8</td></tr><tr><td>비동거 자녀 연락</td><td>w10Ba020_01–_08</td><td class="num">8</td></tr></tbody></table><p class="foot">변수 의미·응답코드·결측 규칙을 코드북과 대조하기 전에는 참여율이나 접촉 빈도로 해석할 수 없습니다.</p></div></section>
+<section class="card"><h2>현재 결과에 대한 종합 해석</h2><div class="findings"><div class="finding"><b>① 고령 응답자 비중</b><p>65세 이상 행은 전체의 81.0%입니다. 단, 최종 분석 적격 표본으로 확정된 값은 아닙니다.</p></div><div class="finding"><b>② 척도 문항 검증 문제</b><p>CES-D10 후보 열 일부에서 한글 라벨 및 다른 문항으로 의심되는 값이 확인되어 척도 점수의 타당성을 확보하지 못했습니다.</p></div><div class="finding"><b>③ 통계·AI 분석 보류</b><p>변수 매핑 확인 뒤 집단 비교, 회귀분석 및 모델 평가를 수행해야 합니다.</p></div></div><h2 style="margin-top:20px">간호학적 적용 방향</h2><ul><li>지역사회 간호에서 우울감, 외로움, 사회활동 참여, 가족·지인 접촉을 함께 사정하는 접근을 고려합니다.</li><li>사회활동이 적은 노인은 이동, 경제적 부담, 기능 저하, 디지털 접근성 등 참여 장벽을 확인하고 대상자 동의에 따라 지역사회 자원과 연계합니다.</li><li>AI는 추가 사정이 필요한 대상자를 찾는 보조수단으로만 활용하며 임상 진단이나 간호사의 판단을 대체하지 않습니다.</li></ul></section>
+<section class="card"><h2>연구 문서</h2><ul><li><a href="docs/FINAL_REPORT.md">최종 연구보고서</a></li><li><a href="docs/VARIABLE_DICTIONARY_TEMPLATE.md">변수 사전 및 검증 기록</a></li><li><a href="docs/METHODS_AND_LIMITATIONS.md">분석 방법과 연구 한계</a></li><li><a href="docs/DATA_SOURCES.md">데이터 출처</a></li></ul></section>
+<p class="foot">자료: KLoSA 제10차 변환 CSV(w10_20260413.csv). 모든 빈도·비율은 비가중 원자료 집계이며 복합표본설계를 반영한 모집단 추정치가 아닙니다. 공식 코드북과 변수 정의를 재확인해야 하며, 원자료와 개인식별정보는 공개 저장소에 포함하지 않았습니다.</p></main></body></html>
