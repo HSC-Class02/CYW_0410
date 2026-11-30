@@ -67,7 +67,30 @@
 2. World Health Organization. *Reducing social isolation and loneliness among older people*. https://www.who.int/health-topics/ageing/reducing-social-isolation-and-loneliness-among-older-people
 3. 데이터 후보와 활용 시 확인사항은 [DATA_SOURCES.md](docs/DATA_SOURCES.md)를 참고합니다.
 
-## 9. 다음 개발 단계
+## 9. 실제 데이터 분석 실행
+
+현재 저장소에는 분석 코드와 설정 예시가 포함되어 있으며, KLoSA 원자료는 이용 절차 및 이용조건 때문에 포함하지 않습니다. 한국고용정보원은 2026년 2월 제10차 기본조사 원자료·구조변환자료·라이트버전과 코드북·유저가이드를 공개했습니다. 내려받을 때는 최신 수정 공지와 코드북을 확인합니다.
+
+### 실행 방법
+
+1. [KLoSA 자료받기](https://survey.keis.or.kr/klosa/klosadownload/List.jsp)에서 이용 신청 및 안내에 따라 자료를 내려받습니다.
+2. 원자료 파일을 `data/raw/`에 저장합니다. 원자료는 Git에 업로드하지 않습니다.
+3. `config.example.json`을 복사해 `config.json`을 만들고, 선택한 차수 코드북에 맞춰 변수명과 우울 점수 절단점을 입력합니다.
+4. 설치 및 실행:
+
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python src/analyze.py --config config.json
+```
+
+5. 분석 결과는 `outputs/`에 생성됩니다. 실제 결과 해석 전 표본 정의, 결측치, 척도 산출법, 표본설계 및 가중치 적용 필요성을 확인합니다.
+
+**중요:** 현재 변수 매핑과 우울 절단점은 코드북 확인 전의 미확정 항목입니다. 임의로 채우지 말고 [변수 매핑표](docs/VARIABLE_DICTIONARY_TEMPLATE.md)를 먼저 완성해야 합니다. 모델 결과는 임상 진단이 아닌 연구용 선별 추정치입니다.
+
+## 10. 다음 개발 단계
 
 - [ ] 연구 대상 연령과 분석 범위 확정
 - [ ] 데이터셋 선정 및 코드북 확보
