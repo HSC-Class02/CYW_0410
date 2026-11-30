@@ -71,4 +71,23 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <li>AI 결과는 간호사의 면담과 표준화된 평가를 보조해야 하며, 우울증 진단이나 서비스 제공 여부를 자동 결정하는 용도로 사용하지 않습니다.</li>
 </ul></section>
 <p class="foot">자료: 사용자가 제공한 KLoSA 제10차 변환 CSV(w10_20260413.csv). 수치는 비가중 원자료 빈도이며 복합표본설계·조사 가중치를 적용한 모집단 추정치가 아닙니다. 변수 코드 의미는 공식 코드북 검증 전까지 해석하지 않았습니다. 개인식별정보와 원자료 행 단위 기록은 이 대시보드에 포함하지 않았습니다.</p>
+<section class="card" style="margin-top:16px"><h2>사회활동·가족 접촉 변수 점검</h2><p class="sub">관련 후보 열은 확인했으나 코드북 매핑과 응답값의 의미가 확정되지 않아 참여율·접촉빈도로 환산하지 않았습니다.</p>
+<table><thead><tr><th>영역</th><th>후보 변수</th><th class="num">열 수</th><th>현재 판정</th></tr></thead><tbody>
+<tr><td>사회활동 참여</td><td>w10A033m01–m08</td><td class="num">8</td><td><span class="tag">코드·라벨 혼재</span></td></tr>
+<tr><td>비동거 자녀 대면</td><td>w10Ba019_01–_08</td><td class="num">8</td><td><span class="tag">문항 의미 확인 필요</span></td></tr>
+<tr><td>비동거 자녀 연락</td><td>w10Ba020_01–_08</td><td class="num">8</td><td><span class="tag">문항 의미 확인 필요</span></td></tr>
+</tbody></table>
+<p class="foot">후보 열의 존재만으로 사회적 고립 점수나 자녀 접촉 빈도를 확정할 수 없습니다. 일부 열에 한글 라벨·다른 범주의 값이 섞여 있어 코드북과 원본 SAV 메타데이터 대조가 필요합니다.</p></section>
+<section class="card" style="margin-top:16px"><h2>수치 해석 시 유의사항</h2><ul class="note-list">
+<li>5,562명은 CSV 행 수이며, 4,504명은 연령 후보 변수에서 65세 이상으로 분류된 행 수입니다. 분석 적격 표본 수와 동일하지 않습니다.</li>
+<li>연령·성별 후보 분포는 비가중 빈도입니다. 성별 코드 1과 5는 공식 코드북 확인 전까지 남성·여성으로 해석하지 않습니다.</li>
+<li>CES-D10 문항은 유저가이드상 10문항 원응답을 점수화해야 합니다. 현재 CSV는 일부 후보 열의 코드값이 일관되지 않아 점수 계산을 중단했습니다.</li>
+<li>따라서 우울 평균, 위험군 비율, p값, 회귀계수, ROC-AUC, 정확도 등 분석 결과 숫자는 아직 존재하지 않습니다. 임의 수치를 넣지 않았습니다.</li>
+</ul></section>
+<section class="card" style="margin-top:16px"><h2>프로젝트 문서</h2><ul class="note-list">
+<li><a href="docs/FINAL_REPORT.md">최종 연구보고서 및 현재 분석 상태</a></li>
+<li><a href="docs/VARIABLE_DICTIONARY_TEMPLATE.md">변수 사전 및 변수 검증표</a></li>
+<li><a href="docs/METHODS_AND_LIMITATIONS.md">분석 방법과 연구 한계</a></li>
+<li><a href="docs/DATA_SOURCES.md">데이터 출처 및 자료 안내</a></li>
+</ul></section>
 </main></body></html>
