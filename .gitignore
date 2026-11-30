@@ -1,0 +1,20 @@
+# Raw and restricted survey data
+data/raw/
+data/private/
+*.sav
+*.dta
+*.sas7bdat
+*.por
+*.xlsx
+*.xls
+
+# Local configuration with actual variable mappings
+config.json
+
+# Generated analysis outputs
+outputs/
+reports/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
